@@ -29,10 +29,7 @@ function! s:CheckAndSetHelmFT()
   endif
 endfunction
 
-" wait until vim/neovim filetype detection is done
-autocmd FileType yaml,text,gotmpl call s:CheckAndSetHelmFT()
-
-autocmd BufRead,BufNewFile *.tpl call s:CheckAndSetHelmFT()
+autocmd BufRead,BufNewFile * call s:CheckAndSetHelmFT()
 autocmd BufRead,BufNewFile values*.yaml setfiletype yaml.helm-values
 
 " Use {{/* */}} as comments
